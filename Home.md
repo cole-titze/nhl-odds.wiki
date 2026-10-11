@@ -21,7 +21,8 @@ React 19 + TypeScript + Vite + Tailwind, served by nginx (`frontend/`). Shows ga
   | `CleanAll` | Re-cleans every game into model features |
   | `BackfillOdds` / `BackfillKalshi` | Historical bookmaker odds |
   | `BackfillGame` / `BackfillGoalieStats` / `BackfillGameDetails` | Re-fetch specific games or missing details |
-  | `BackfillRaw` / `Reparse` | Store raw NHL responses / rebuild games from them |
+  | `BackfillRaw` | Fetches and stores raw NHL API responses |
+  | `Reparse` | Rebuilds games from the stored responses, no API calls |
 
 - **Game predictor** (`game_predictor/`) — Python models for win probability, spread and total. Modes: `predict` (upcoming games), `backfill` (walk-forward over history), `test` (compare experiments).
 
