@@ -20,7 +20,8 @@ React 19 + TypeScript + Vite + Tailwind, served by nginx (`frontend/`). Shows ga
   | `LineupSnapshot` | Every 30 min on game days: lineups, partner odds, NHL.com articles |
   | `CleanAll` | Re-cleans every game into model features |
   | `BackfillOdds` / `BackfillKalshi` | Historical bookmaker odds |
-  | `BackfillGame` / `BackfillGoalieStats` / `BackfillGameDetails` | Re-fetch specific games or missing details |
+  | `BackfillGame` | Re-fetches the listed games and overwrites them |
+  | `BackfillGameDetails` | Fills in missing rosters, shift charts and goal replays for all games |
   | `BackfillRaw` | Fetches and stores raw NHL API responses |
   | `Reparse` | Rebuilds games from the stored responses, no API calls |
 
