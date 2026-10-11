@@ -14,7 +14,7 @@ React 19 + TypeScript + Vite + Tailwind, served by nginx (`frontend/`). Shows ga
   | Mode | Does |
   |---|---|
   | `NhlAdd` | Daily: adds new games (skips existing), re-fetches the last few days for stat fixes |
-  | `NhlUpdate` | Re-fetches and overwrites games and their details (all, or `BACKFILL_GAME_IDS`), then re-cleans. `FROM_STORED=true` rebuilds from stored raw responses instead |
+  | `NhlUpdate` | Re-fetches and overwrites games and their details (all, `SEASON_START`–`SEASON_END`, or `BACKFILL_GAME_IDS`), then re-cleans. `FROM_STORED=true` rebuilds from stored raw responses instead |
   | `NextDayOdds` / `NextDayKalshi` | Daily: upcoming game odds (The Odds API / Kalshi) |
   | `LineupSnapshot` | Every 30 min on game days: lineups, partner odds, NHL.com articles |
   | `CleanAll` | Re-cleans every game into model features |
