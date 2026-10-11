@@ -15,8 +15,8 @@ React 19 + TypeScript + Vite + Tailwind, served by nginx (`frontend/`). Shows ga
   |---|---|
   | `NhlAdd` | Daily: adds new games (skips existing), re-fetches the last few days for stat fixes |
   | `NhlUpdate` | Re-fetches and overwrites games and their details (all, or `BACKFILL_GAME_IDS`), then re-cleans. `FROM_STORED=true` rebuilds from stored raw responses instead |
-  | `NextDayOdds` | Daily: upcoming game odds (The Odds API + Kalshi) |
-  | `KalshiFetch` | Current Kalshi odds for upcoming games |
+  | `NextDayOdds` | Daily: upcoming game odds from The Odds API |
+  | `NextDayKalshi` | Daily: upcoming game odds from Kalshi |
   | `LineupSnapshot` | Every 30 min on game days: lineups, partner odds, NHL.com articles |
   | `CleanAll` | Re-cleans every game into model features |
   | `BackfillOdds` / `BackfillKalshi` | Historical bookmaker odds |
@@ -39,7 +39,7 @@ NHL API / The Odds API / Kalshi
                      Frontend (React)
 ```
 
-Runs on a K3s cluster. CronJobs run Entry each morning (`NhlAdd`, then `NextDayOdds` and the predictor, once a day). The Admin page can start jobs on demand. See [[Updates]] for how images, the cluster and its nodes stay patched.
+Runs on a K3s cluster. CronJobs run Entry each morning (`NhlAdd`, then `NextDayOdds`, `NextDayKalshi` and the predictor, once a day). The Admin page can start jobs on demand. See [[Updates]] for how images, the cluster and its nodes stay patched.
 
 ## Deployment
 
