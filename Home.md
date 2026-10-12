@@ -16,9 +16,11 @@ React 19 + TypeScript + Vite + Tailwind, served by nginx (`frontend/`). Shows ga
   | `NhlAdd` | Daily: adds new games (skips existing), re-fetches the last few days for stat fixes |
   | `NhlUpdate` | Re-fetches and overwrites games and their details (all, `SEASON_START`–`SEASON_END`, or `BACKFILL_GAME_IDS`), then re-cleans. `FROM_STORED=true` rebuilds from stored raw responses instead |
   | `NextDayOdds` / `NextDayKalshi` | Daily: upcoming game odds (The Odds API / Kalshi) |
+  | `ClosingOdds` | Every 5 min: every Odds API bookmaker's moneyline, spread and total just before puck drop (skips spread, then total, when the month's free credits run short) |
   | `LineupSnapshot` | Every 30 min on game days: lineups, partner odds, NHL.com articles |
   | `CleanAll` | Re-cleans every game into model features |
   | `BackfillOdds` / `BackfillKalshi` | Historical bookmaker odds |
+  | `BackfillClosingOdds` | Historical Odds API closing odds since 2020-06 (paid key, `API_BACKFILL_KEY`) |
 
 - **Game predictor** (`game_predictor/`) — Python models for win probability, spread and total. Modes: `predict` (upcoming games), `backfill` (walk-forward over history), `test` (compare experiments).
 
