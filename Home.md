@@ -47,3 +47,4 @@ Runs on a K3s cluster. CronJobs run Entry each morning (`NhlAdd`, then `NextDayO
 - [Local development](https://github.com/cole-titze/nhl-odds/blob/main/deployment/local/README.md)
 - [Docker (production)](https://github.com/cole-titze/nhl-odds/blob/main/deployment/docker/README.md)
 - [Kubernetes](https://github.com/cole-titze/nhl-odds/blob/main/deployment/kubernetes/README.md)
+- [Adding cluster nodes](Adding-Cluster-Nodes) — flash, SSH key, inventory and playbooks for a new worker or control-plane Pi
