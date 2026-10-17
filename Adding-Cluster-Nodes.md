@@ -63,7 +63,7 @@ kubectl get pods -A -o wide --field-selector spec.nodeName=node05   # node-expor
 kubectl -n longhorn-system get nodes.longhorn.io            # node05 Ready + schedulable
 ```
 
-**Empty podCIDR:** clusters built with the pod range equal to the service range (`10.43.0.0/16`) can't hand a new node one. Its pods then sit in ContainerCreating. Patch in an unused /24, e.g. `kubectl patch node node05 -p '{"spec":{"podCIDR":"10.43.4.0/24","podCIDRs":["10.43.4.0/24"]}}'`. Clusters rebuilt with separate pod and service ranges don't need this.
+**Empty podCIDR:** shouldn't happen since the 2026-10-17 rebuild (pods `10.52.0.0/16`, services `10.53.0.0/16`, set in node01's `/etc/rancher/k3s/config.yaml`). If it does, check `kubectl get events` for `CIDRNotAvailable` and that the pod range still has free /24s.
 
 ## 5. Spread the workloads
 
@@ -93,9 +93,9 @@ The cluster runs a **single server** (node01) on K3s's default SQLite datastore.
   ```bash
   INSTALL_K3S_VERSION=<k3s_version> K3S_TOKEN=<node01 /var/lib/rancher/k3s/server/token> \
     ~/k3s_install.sh server --server https://10.42.0.20:6443 \
-    --cluster-cidr <same as node01> --service-cidr <same as node01> --flannel-backend=host-gw
+    --cluster-cidr 10.52.0.0/16 --service-cidr 10.53.0.0/16 --flannel-backend=host-gw
   ```
-  The CIDR and flannel flags, and the `disable: [traefik]` config, **must match node01**. The playbook today only installs a server on `groups['control_plane'][0]`, so this step needs a playbook change (or is done by hand).
+  The CIDR and flannel flags, and the `disable: [traefik, local-storage]` config, **must match node01** (copy its `config.yaml`). The playbook today only installs a server on `groups['control_plane'][0]`, so this step needs a playbook change (or is done by hand).
 - **Make it match node01:**
   - control-plane taints and cordon
   - Longhorn `allowScheduling=false`
