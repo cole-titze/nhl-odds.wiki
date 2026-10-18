@@ -49,3 +49,4 @@ Runs on a K3s cluster. CronJobs run Entry each morning (`NhlAdd`, then `NextDayO
 - [Kubernetes](https://github.com/cole-titze/nhl-odds/blob/main/deployment/kubernetes/README.md)
 - [Adding cluster nodes](Adding-Cluster-Nodes) — flash, SSH key, inventory and playbooks for a new worker or control-plane Pi
 - [Replacing a node SSD](Replacing-a-Node-SSD) — SMART alerts, then clone (or reflash + rejoin) one node's NVMe drive
+- [Runbooks](Runbooks) — what to do for each homelab alert, the SLOs and their error budgets, rolling back a deploy
