@@ -19,6 +19,7 @@ React 19 + TypeScript + Vite + Tailwind, served by nginx (`frontend/`). Shows ga
   | `ClosingOdds` | Every 5 min: every Odds API bookmaker's moneyline, spread and total just before puck drop (skips spread, then total, when the month's free credits run short) |
   | `LineupSnapshot` | Every 30 min on game days: lineups, partner odds, NHL.com articles |
   | `CleanAll` | Re-cleans every game into model features |
+  | `SearchIndex` | Hourly: rebuilds the site-search indices in Elasticsearch (teams, players, games, NHL.com articles) from Postgres |
   | `BackfillOdds` / `BackfillKalshi` | Historical bookmaker odds |
   | `BackfillClosingOdds` | Historical Odds API closing odds since 2020-06 (paid key, `API_BACKFILL_KEY`) |
 
